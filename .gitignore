@@ -1,0 +1,8 @@
+/profile.json
+/output/
+/tmp/
+/.agents/
+/.codex/
+__pycache__/
+*.pyc
+.venv/

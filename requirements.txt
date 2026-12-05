@@ -1,0 +1,2 @@
+# Optional: PDF generation falls back to an installed Google Chrome/Chromium.
+weasyprint>=60
