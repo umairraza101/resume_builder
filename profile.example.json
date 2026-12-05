@@ -1,0 +1,26 @@
+{
+  "name": "Alex Example",
+  "title": "Backend Engineer | Ruby on Rails",
+  "email": "alex@example.com",
+  "location": "Example City",
+  "about": "Backend engineer building APIs and supporting production web applications.",
+  "skills": ["Ruby on Rails", "REST APIs", "PostgreSQL", "RSpec"],
+  "experience": [
+    {
+      "company": "Example Company",
+      "role": "Backend Engineer",
+      "location": "Remote",
+      "dates": "Jan 2022 - Present",
+      "bullets": ["Built and tested REST APIs for an order management application."]
+    }
+  ],
+  "projects": [
+    {"title": "Order Dashboard", "description": "Built a dashboard for tracking order status."}
+  ],
+  "education": [
+    {"degree": "Bachelor of Science in Computer Science", "school": "Example University", "dates": "2017 - 2021"}
+  ],
+  "professional_development": [],
+  "speaking": [],
+  "single_column": true
+}

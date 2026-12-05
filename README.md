@@ -1,22 +1,41 @@
 # Command-Line Resume Builder
 
-Create an ATS-friendly resume from `profile.json` and simple command-line overrides. Its default template matches the approved two-page CV: one Work Experience section, single-column Selected Projects and Technical Skills, blue section rules, and ATS-safe non-breaking date ranges.
+Generate a resume as HTML, PDF, or both from a JSON profile. Keep one private master profile and tailor each export with command-line options.
+
+## Quick start
+
+Requires Python 3.10 or newer. HTML works with the standard library.
 
 ```bash
-cd /home/umair/PycharmProjects/resume_builder
+cp profile.example.json profile.json
+./resume-builder --format html --output output/resume
+```
+
+Open `output/resume.html` in a browser. Replace the fictional values in `profile.json` with your details. For a one-off export, use `--profile path/to/profile.json`.
+
+## Generate a PDF
+
+The builder uses `wkhtmltopdf` if installed on your PATH. For styled PDF output without it, install WeasyPrint in a virtual environment:
+
+```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-./resume-builder --company "Example Company" --job-title "Senior Ruby Engineer" \
-  --about "Senior Rails engineer focused on APIs, payments and AI integrations." \
-  --skill "Kafka,OpenAI APIs,Observability"
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+./resume-builder --format both --output output/resume
 ```
 
-Replace skills and produce HTML plus PDF:
+If neither renderer is installed, the builder produces a basic text PDF. WeasyPrint may need additional system libraries depending on your operating system.
+
+## Tailor an application
 
 ```bash
-./resume-builder --job-title "Backend Engineer" --replace-skills \
-  --skill "Ruby on Rails,PostgreSQL,Redis,Sidekiq,AWS" --format both \
-  --output ./output/backend_resume
+./resume-builder --company "Example Company" --job-title "Backend Engineer" \
+  --title "Backend Engineer | Ruby on Rails" \
+  --about "Backend engineer building Rails APIs and PostgreSQL applications." \
+  --skill "Ruby on Rails,PostgreSQL,Redis" --replace-skills \
+  --format both --output output/example-company/Muhammad_Example_Resume
 ```
 
-Use `./resume-builder --help` for every option. Edit `profile.json` for permanent changes. Ordinary CLI options never alter employment dates.
+Omit `--replace-skills` to add skills to the existing list. Overrides apply only to that export. Edit the JSON to change employment dates, projects, education or speaking entries. Run `./resume-builder --help` for all options.
+
+The personal `profile.json` and generated files in `output/` are ignored by Git. Keep any additional private profile files outside the repository.

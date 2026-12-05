@@ -1,2 +1,2 @@
-# Optional: PDF generation falls back to an installed Google Chrome/Chromium.
+# Optional styled PDF renderer when wkhtmltopdf is unavailable.
 weasyprint>=60
