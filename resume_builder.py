@@ -85,22 +85,12 @@ def render_html(profile: dict[str, Any]) -> str:
 <ul>{bullets}</ul></td></tr></table>"""
 
     all_skills = list(dict.fromkeys(profile.get("skills", []) + profile.get("target_keywords", [])))
-    categories = {
-        "Backend": ["ruby", "rails", "postgres", "mysql", "mongo", "redis", "sidekiq", "memcached", "rest", "graphql", "node", "kafka", "data model", "query optim"],
-        "Healthcare": ["healthcare", "hipaa", "hl7", "mirth", "fhir", "ehr", "clinical rules"],
-        "Integrations": ["stripe", "paypal", "braintree", "payment", "webhook", "twilio", "docusign", "document-signing", "google maps", "google places", "google api"],
-        "AI and automation": ["ai ", "openai", "anthropic", "claude", "n8n", "automation", "llm"],
-        "Other languages": ["python"],
-        "Cloud and delivery": ["aws", "azure", "cloud", "docker", "kubernetes", "ci/cd", "observability", "digitalocean", "heroku", "fly.io", "linode"],
-        "Testing": ["rspec", "component testing", "automated testing"],
-        "Leadership": ["leadership", "review", "mentor", "architecture"],
-        "Frontend": ["react", "javascript", "typescript", "html", "css", "frontend"],
-    }
+    categories = json.loads((PROJECT_DIR / "skill_categories.json").read_text(encoding="utf-8"))
     grouped: dict[str, list[str]] = {key: [] for key in categories}
     other: list[str] = []
     for skill in all_skills:
         low = skill.casefold()
-        label = next((name for name, terms in categories.items() if any(term in low for term in terms)), None)
+        label = next((name for name, terms in categories.items() if any(term.casefold() in low for term in terms)), None)
         (grouped[label] if label else other).append(skill)
     if other:
         grouped["Additional skills"] = other

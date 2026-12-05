@@ -39,3 +39,7 @@ If neither renderer is installed, the builder produces a basic text PDF. WeasyPr
 Omit `--replace-skills` to add skills to the existing list. Overrides apply only to that export. Edit the JSON to change employment dates, projects, education or speaking entries. Run `./resume-builder --help` for all options.
 
 The personal `profile.json` and generated files in `output/` are ignored by Git. Keep any additional private profile files outside the repository.
+
+## Configure skill categories
+
+Edit `skill_categories.json` to rename or reorder categories and change their keyword lists. Matching ignores case. If a skill matches multiple categories, the first one in the file wins. Unmatched skills appear under Additional skills. The keywords classify skills from your profile, so adding a keyword does not add it to your resume.
